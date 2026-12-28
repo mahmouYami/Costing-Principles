@@ -510,3 +510,84 @@ body {
         line-height: 1.75 !important;
     }
 }
+/* زرار عرض صورة المسألة */
+.btn-case-img {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 16px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--neon-cyan, #00e5ff);
+    background: rgba(0, 229, 255, 0.12);
+    color: var(--neon-cyan, #00e5ff);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-case-img:hover {
+    background: rgba(0, 229, 255, 0.22);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+/* خلفية النافذة المنبثقة */
+.case-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 20, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.case-modal.open {
+    display: flex;
+}
+
+/* صندوق الصورة */
+.case-modal-box {
+    width: 100%;
+    max-width: 750px;
+    max-height: 88vh;
+    background: rgba(15, 20, 40, 0.97);
+    border: 1px solid var(--glass-border, rgba(0, 229, 255, 0.35));
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.18);
+}
+
+.case-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--neon-cyan, #00e5ff);
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.case-modal-body {
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.case-modal-body img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
