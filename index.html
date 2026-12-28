@@ -227,6 +227,14 @@
 
 
             <div class="question-text" id="question-text"></div>
+            <div class="question-text" id="question-text"></div>
+
+<!-- زرار عرض صورة المسألة (بيظهر تلقائي لما السؤال يكون فيه img) -->
+<button type="button" class="btn-case-img" id="btn-show-case" onclick="openCaseModal()" style="display: none;">
+    <i class="fa-regular fa-image"></i> عرض جدول / رأس المسألة
+</button>
+
+<div class="options-grid" id="options-container"></div>
 
             <div class="options-grid" id="options-container"></div>
 
@@ -264,7 +272,18 @@
 
     </div>
 
-
+<!-- نافذة عرض صورة رأس المسألة (Modal) -->
+<div id="case-modal" class="case-modal" onclick="closeCaseModal(event)">
+    <div class="case-modal-box">
+        <div class="case-modal-header">
+            <span id="case-modal-title">معطيات / رأس المسألة</span>
+            <button type="button" class="btn-close" onclick="closeCaseModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="case-modal-body" id="case-modal-images"></div>
+    </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
