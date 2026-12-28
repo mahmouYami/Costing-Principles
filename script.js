@@ -6,11 +6,14 @@
 
             document.getElementById(viewId).classList.add('active-page');
 
-            window.scrollTo({ top: 0, behavior: 'smooth' }); // يرجعك لأول الصفحة لما تبدل بين الصفحات
+          window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        }
-
-
+    if (viewId === 'view-quiz') {
+        startQuizTimer();
+    } else {
+        stopQuizTimer();
+    }
+}
 
         function enterPlatform(mode) {
 
@@ -267,7 +270,7 @@ if (currentQ.img) {
 
                 document.getElementById('score-value').innerText = percentage + '%';
 
-                document.getElementById('score-fraction').innerText = `${correctAnswers} إجابات صحيحة من أصل ${activeQuiz.length}`;
+               document.getElementById('score-fraction').innerText = `${correctAnswers} إجابات صحيحة من أصل ${activeQuiz.length} | الوقت المستغرق: ${getElapsedTimeText()}`;
 
                 document.getElementById('score-circle').style.background = `conic-gradient(var(--neon-cyan) ${percentage}%, transparent 0%)`;
 
@@ -341,5 +344,90 @@ function closeCaseModal(event) {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeCaseModal();
 });
+const QUIZ_DURATION_SECONDS = 2 * 60 * 60; // ساعتين (7200 ثانية)
+let quizTimerInterval = null;
+let timerRemainingSeconds = QUIZ_DURATION_SECONDS;
+let timerEndTime = null;
+let isTimerPaused = false;
 
+function formatTime(totalSeconds) {
+    const hrs = Math.floor(totalSeconds / 3600);
+    const mins = Math.floor((totalSeconds % 3600) / 60);
+    const secs = totalSeconds % 60;
+    return [hrs, mins, secs].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+function updateTimerDisplay() {
+    const timerEl = document.getElementById('quiz-timer');
+    const barEl = document.getElementById('quiz-timer-bar');
+    const toggleBtn = document.getElementById('btn-timer-toggle');
+    if (!timerEl || !barEl) return;
+
+    timerEl.innerText = timerRemainingSeconds > 0 ? formatTime(timerRemainingSeconds) : 'انتهى الوقت!';
+
+    barEl.classList.remove('timer-warning', 'timer-danger');
+    if (timerRemainingSeconds <= 120) {
+        barEl.classList.add('timer-danger');
+    } else if (timerRemainingSeconds <= 600) {
+        barEl.classList.add('timer-warning');
+    }
+
+    if (toggleBtn) {
+        toggleBtn.innerHTML = isTimerPaused
+            ? '<i class="fa-solid fa-play"></i>'
+            : '<i class="fa-solid fa-pause"></i>';
+    }
+}
+
+function runTimerTick() {
+    if (!timerEndTime) return;
+    timerRemainingSeconds = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+    updateTimerDisplay();
+
+    if (timerRemainingSeconds <= 0) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+    }
+}
+
+function startQuizTimer() {
+    stopQuizTimer();
+    timerRemainingSeconds = QUIZ_DURATION_SECONDS;
+    isTimerPaused = false;
+    timerEndTime = Date.now() + timerRemainingSeconds * 1000;
+    updateTimerDisplay();
+    quizTimerInterval = setInterval(runTimerTick, 500);
+}
+
+function stopQuizTimer() {
+    if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+    }
+    if (!isTimerPaused && timerEndTime) {
+        timerRemainingSeconds = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+    }
+    timerEndTime = null;
+}
+
+function toggleQuizTimer() {
+    if (timerRemainingSeconds <= 0) return;
+
+    if (isTimerPaused) {
+        isTimerPaused = false;
+        timerEndTime = Date.now() + timerRemainingSeconds * 1000;
+        quizTimerInterval = setInterval(runTimerTick, 500);
+    } else {
+        timerRemainingSeconds = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+        isTimerPaused = true;
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+    }
+    updateTimerDisplay();
+}
+
+function getElapsedTimeText() {
+    const elapsed = Math.max(0, QUIZ_DURATION_SECONDS - timerRemainingSeconds);
+    return formatTime(elapsed);
+}
     
